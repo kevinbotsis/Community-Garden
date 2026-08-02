@@ -1,0 +1,17 @@
+<nav class="header-bar">
+  <a class="header-brand" routerLink="/">U-Fund</a>
+
+  <div class="header-nav" *ngIf="isLoggedIn">
+    <ng-container *ngIf="!isAdmin">
+      <a routerLink="/needs" routerLinkActive="active">Needs</a>
+      <a routerLink="/basket" routerLinkActive="active">Basket</a>
+    </ng-container>
+
+    <a *ngIf="isAdmin" routerLink="/cupboard" routerLinkActive="active">Cupboard</a>
+
+    <a routerLink="/account" routerLinkActive="active">Account</a>
+
+    <span class="header-user">{{ username }}</span>
+    <button type="button" class="btn-secondary header-logout" (click)="logout()">Logout</button>
+  </div>
+</nav>

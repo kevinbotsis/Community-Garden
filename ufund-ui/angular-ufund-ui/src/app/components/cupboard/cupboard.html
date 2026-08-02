@@ -1,0 +1,219 @@
+<div class="page-wrap">
+
+  <div class="needs-toolbar">
+    <h2>Cupboard</h2>
+    <div class="search-bar">
+      <input [(ngModel)]="searchTerm" type="text" placeholder="Search by name" (keyup.enter)="search()">
+      <button type="button" class="btn-primary" (click)="search()">Search</button>
+      <button type="button" class="btn-secondary" (click)="searchTerm=''; search()">Clear</button>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <div class="msg-error">
+      <p>{{ errorMessage }}</p>
+      @if (errorComponents != null) {
+        <ul>
+          @for (err of errorComponents; track $index) {
+            <li>{{ err }}</li>
+          }
+        </ul>
+      }
+    </div>
+  }
+
+  <div class="section-card">
+    <h3>Add New Need</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Name</label>
+        <input [(ngModel)]="newNeed.name" (input)="onNameInput()" type="text">
+      </div>
+      <div class="form-group">
+        <label>Cost</label>
+        <input [(ngModel)]="newNeed.cost" type="number">
+      </div>
+      <div class="form-group">
+        <label>Quantity desired</label>
+        <input [(ngModel)]="newNeed.quantity_desired" type="number">
+      </div>
+      <div class="form-group">
+        <label>Priority</label>
+        <select [(ngModel)]="newNeed.priority">
+          <option *ngFor="let p of priorityOptions" [ngValue]="p">{{ p }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <input [(ngModel)]="newNeed.category" (input)="onCategoryInput()" type="text">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input [(ngModel)]="newNeed.description" type="text">
+        <p class="description-hint">
+          <span class="info-icon" title="Descriptions are AI-generated after you enter name and category." aria-hidden="true">i</span>
+          <span>Descriptions are AI-generated after you enter name and category.</span>
+        </p>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" (click)="addNeed()">Add Need</button>
+  </div>
+
+  <div class="section-card">
+    <h3>All Needs</h3>
+    <div class="table-scroll" *ngIf="needs.length > 0">
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Cost</th>
+          <th>Priority</th>
+          <th>Qty desired</th>
+          <th>Qty met</th>
+          <th>Remaining</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+        <tr *ngFor="let need of needs">
+
+        <!-- view row -->
+        <ng-container *ngIf="editingNeed?.id !== need.id">
+          <td><a [routerLink]="['/needs', need.id]">{{ need.name }}</a></td>
+          <td>${{ need.cost.toFixed(2) }}</td>
+          <td>{{ need.priority }}</td>
+          <td>{{ need.quantity_desired }}</td>
+          <td>{{ need.quantity_met || 0 }}</td>
+          <td>{{ remainingQuantity(need) }}</td>
+          <td>{{ need.category }}</td>
+          <td class="description-cell">
+            <div class="description-scroll">{{ need.description }}</div>
+          </td>
+          <td class="image-cell">
+            <div class="image-cell-box">
+              <img *ngIf="imageStatus[need.id] === undefined"
+                   [src]="getImageUrl(need.id)"
+                   (load)="onImageLoad(need.id)"
+                   (error)="onImageError(need.id)"
+                   class="image-probe"
+                   alt="">
+              <img *ngIf="imageStatus[need.id] === 'loaded'"
+                   [src]="getImageUrl(need.id)"
+                   (load)="onImageLoad(need.id)"
+                   width="56" height="56"
+                   class="need-thumb"
+                   alt="Need image">
+              <div class="image-placeholder" *ngIf="imageStatus[need.id] !== 'loaded'">
+                <span class="image-placeholder-label">No Image Generated</span>
+                <button *ngIf="imageStatus[need.id] === 'none'"
+                        type="button" class="btn-secondary btn-sm"
+                        [disabled]="generatingImage[need.id]"
+                        (click)="generateImage(need.id)">
+                  {{ generatingImage[need.id] ? 'Generating...' : 'Generate Image' }}
+                </button>
+              </div>
+            </div>
+          </td>
+          <td class="action-cell">
+            <button type="button" class="btn-primary btn-sm" (click)="startEdit(need)">Edit</button>
+            <button type="button" class="btn-danger btn-sm" (click)="deleteNeed(need.id)">Delete</button>
+          </td>
+        </ng-container>
+
+        <ng-container *ngIf="editingNeed?.id === need.id">
+          <td><input [(ngModel)]="editingNeed!.name" type="text"></td>
+          <td><input [(ngModel)]="editingNeed!.cost" type="number"></td>
+          <td>
+            <select [(ngModel)]="editingNeed!.priority">
+              <option *ngFor="let p of priorityOptions" [ngValue]="p">{{ p }}</option>
+            </select>
+          </td>
+          <td><input [(ngModel)]="editingNeed!.quantity_desired" type="number"></td>
+          <td>{{ editingNeed!.quantity_met || 0 }}</td>
+          <td>{{ remainingQuantity(editingNeed!) }}</td>
+          <td><input [(ngModel)]="editingNeed!.category" type="text"></td>
+          <td><input [(ngModel)]="editingNeed!.description" type="text"></td>
+          <td class="image-cell">
+            <div class="image-cell-box">
+              <img *ngIf="imageStatus[need.id] === undefined"
+                   [src]="getImageUrl(need.id)"
+                   (load)="onImageLoad(need.id)"
+                   (error)="onImageError(need.id)"
+                   class="image-probe"
+                   alt="">
+              <img *ngIf="imageStatus[need.id] === 'loaded'"
+                   [src]="getImageUrl(need.id)"
+                   width="56" height="56"
+                   class="need-thumb"
+                   alt="Need image">
+              <div class="image-placeholder" *ngIf="imageStatus[need.id] !== 'loaded'">
+                <span class="image-placeholder-label">No Image Generated</span>
+                <button *ngIf="imageStatus[need.id] === 'none'"
+                        type="button" class="btn-secondary btn-sm"
+                        [disabled]="generatingImage[need.id]"
+                        (click)="generateImage(need.id)">
+                  {{ generatingImage[need.id] ? 'Generating...' : 'Generate Image' }}
+                </button>
+              </div>
+            </div>
+          </td>
+          <td class="action-cell">
+            <button type="button" class="btn-primary btn-sm" (click)="saveEdit()">Save</button>
+            <button type="button" class="btn-secondary btn-sm" (click)="cancelEdit()">Cancel</button>
+          </td>
+        </ng-container>
+
+        </tr>
+      </table>
+    </div>
+    <p *ngIf="needs.length === 0 && !searchTerm" class="empty-state">No active needs.</p>
+    <p *ngIf="needs.length === 0 && searchTerm" class="empty-state">No active needs found matching your search.</p>
+  </div>
+
+  <div class="section-card">
+    <h3>Deleted Needs</h3>
+    <div class="table-scroll" *ngIf="deletedNeeds.length > 0">
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Cost</th>
+          <th>Priority</th>
+          <th>Qty desired</th>
+          <th>Qty met</th>
+          <th>Remaining</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+        <tr *ngFor="let need of deletedNeeds">
+          <td><a [routerLink]="['/needs', need.id]">{{ need.name }}</a></td>
+          <td>${{ need.cost.toFixed(2) }}</td>
+          <td>{{ need.priority }}</td>
+          <td>{{ need.quantity_desired }}</td>
+          <td>{{ need.quantity_met }}</td>
+          <td>{{ remainingQuantity(need) }}</td>
+          <td>{{ need.category }}</td>
+          <td class="description-cell">
+            <div class="description-scroll">{{ need.description }}</div>
+          </td>
+          <td class="action-cell">
+            <button type="button" class="btn-primary btn-sm" (click)="restoreNeed(need.id)">Restore</button>
+            <button type="button" class="btn-danger btn-sm" (click)="hardDeleteNeed(need.id)">Erase</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <p *ngIf="deletedNeeds.length === 0 && !searchTerm" class="empty-state">No deleted needs.</p>
+    <p *ngIf="deletedNeeds.length === 0 && searchTerm" class="empty-state">No deleted needs found matching your search.</p>
+  </div>
+</div>
+
+<app-confirm-modal
+  [visible]="showConfirm"
+  [message]="confirmMessage"
+  [danger]="confirmDanger"
+  confirmText="Yes, do it"
+  cancelText="Cancel"
+  (confirmed)="onConfirmed()"
+  (cancelled)="onCancelled()">
+</app-confirm-modal>

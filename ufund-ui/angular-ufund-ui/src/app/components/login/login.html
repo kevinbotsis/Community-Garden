@@ -1,0 +1,60 @@
+<div class="login-page">
+  <div class="login-card">
+    <h2>{{ isCreatingUser ? 'Create Account' : 'Sign In' }}</h2>
+
+    @if (errorMessage) {
+      <div class="msg-error">
+        <p>{{ errorMessage }}</p>
+        @if (errorComponents != null) {
+          <ul>
+            @for (err of errorComponents; track $index) {
+              <li>{{ err }}</li>
+            }
+          </ul>
+        }
+      </div>
+    }
+    @if (successMessage) {
+      <div class="msg-success">
+        <p>{{ successMessage }}</p>
+      </div>
+    }
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input id="username" [(ngModel)]="username" type="text" placeholder="Enter username" autocomplete="username">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="password-row">
+        <input id="password" [(ngModel)]="password"
+               [type]="showPassword ? 'text' : 'password'"
+               placeholder="Enter password"
+               autocomplete="current-password">
+        <label class="show-pw">
+          <input type="checkbox" [checked]="showPassword" (change)="togglePasswordVisibility()">
+          Show
+        </label>
+      </div>
+    </div>
+
+    @if (showTotpBox) {
+      <div class="form-group">
+        <label for="twofactor">Two-Factor Code</label>
+        <input id="twofactor" [(ngModel)]="totpCode" type="number" placeholder="Enter 2FA code">
+      </div>
+    }
+
+    <div class="form-actions">
+      @if (isCreatingUser) {
+        <button type="button" class="btn-primary" *ngIf="isCreatingUser" (click)="onCreateUser()">Create Account</button>
+      } @else {
+        <button type="button" class="btn-primary" *ngIf="!isCreatingUser" (click)="onLogin()">Login</button>
+      }
+      <button type="button" class="btn-secondary" (click)="toggleCreateUser()">
+        {{ isCreatingUser ? 'Back to Login' : 'Create Account' }}
+      </button>
+    </div>
+  </div>
+</div>

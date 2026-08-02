@@ -1,0 +1,57 @@
+<div class="page-wrap">
+  <div class="needs-toolbar">
+    <h2>Available Needs</h2>
+    <div class="search-bar">
+      <input [(ngModel)]="searchTerm" type="text" placeholder="Search by name" (keyup.enter)="search()">
+      <button type="button" class="btn-primary" (click)="search()">Search</button>
+      <button type="button" class="btn-secondary" (click)="searchTerm=''; search()">Clear</button>
+    </div>
+  </div>
+
+  <div class="needs-grid" *ngIf="needs.length > 0">
+    <div class="need-card" *ngFor="let need of needs">
+
+      <div class="need-image-area">
+        <img *ngIf="imageStatus[need.id] === undefined"
+             [src]="getImageUrl(need.id)"
+             (load)="onImageLoad(need.id)"
+             (error)="onImageError(need.id)"
+             class="image-probe"
+             alt="">
+        <img *ngIf="imageStatus[need.id] === 'loaded'"
+             [src]="getImageUrl(need.id)"
+             class="need-thumb"
+             alt="Need illustration">
+        <div class="need-image-placeholder" *ngIf="imageStatus[need.id] !== 'loaded'">
+          <span class="need-image-placeholder-label">No Image Generated</span>
+        </div>
+      </div>
+
+      <h3 class="need-name">
+        <a [routerLink]="['/needs', need.id]">{{ need.name }}</a>
+      </h3>
+      <span class="need-priority" [attr.data-priority]="need.priority">{{ need.priority }}</span>
+      <div class="need-meta">
+        <span class="need-cost">${{ need.cost.toFixed(2) }}</span>
+        <span class="need-qty">{{ need.quantity_met }} of {{ need.quantity_desired }} funded · {{ remainingQuantity(need) }} left</span>
+      </div>
+      <p class="need-category" *ngIf="need.category">{{ need.category }}</p>
+      <p class="need-desc" *ngIf="need.description">{{ need.description }}</p>
+      <div class="need-actions">
+        <div class="qty-picker">
+          <button type="button" (click)="decrement(need)">-</button>
+          <input [value]="getAddQuantityDesired(need)"
+                 (change)="setQuantityDesired(need, +$any($event.target).value)"
+                 type="number" min="1" [attr.max]="remainingQuantity(need)">
+          <button type="button" (click)="increment(need)">+</button>
+        </div>
+        <button type="button" class="btn-primary" (click)="addToBasket(need)">Add to Basket</button>
+      </div>
+    </div>
+  </div>
+
+  <p *ngIf="needs.length === 0 && !searchTerm" class="empty-state">No needs available right now.</p>
+  <p *ngIf="needs.length === 0 && searchTerm" class="empty-state">No needs found matching your search.</p>
+
+  <div class="toast" *ngIf="toastMessage">{{ toastMessage }}</div>
+</div>

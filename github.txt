@@ -1,0 +1,53 @@
+commit b58ecddfcb283824232099a8ba75038eca75f861
+Author: lrh2268 <lrh2268@rit.edu>
+Date:   Thu Feb 5 17:02:53 2026 -0500
+
+    My Name is On The File
+    
+    Added Name to README
+
+commit 75c6157ff503e3ac250409149ccba45fcc7ecc7a
+Author: kb6825 <kb6825@rit.edu>
+Date:   Thu Feb 5 16:52:05 2026 -0500
+
+    Updating ReadMe
+    
+    Replaced member 4 with Kevin Botsis
+
+commit 33dfe5bb403f0ed8d39adc71e050f5ccbca1e6ca
+Merge: 76dc95d 32377ef
+Author: Kyle Gilbert <kyg8166@g.rit.edu>
+Date:   Thu Feb 5 16:49:41 2026 -0500
+
+    Merge branch 'main' of github.com:RIT-SWEN-261-02/team-project-rit-swen-261-02-2b
+
+commit 76dc95d5686e0e199f5ecef8e2092d36a67c8a3c
+Author: Kyle Gilbert <kyg8166@g.rit.edu>
+Date:   Thu Feb 5 16:48:51 2026 -0500
+
+    Added Kyle in the README
+
+commit 32377efa2b83044d62687760420c1805504ecacf
+Merge: 4a986d6 b9ca8d6
+Author: SahilBachu <sahilbachu03@gmail.com>
+Date:   Thu Feb 5 16:48:46 2026 -0500
+
+    Added name: Sahil
+
+commit 4a986d62dab835672d14efceadeb62aa9011d9ad
+Author: SahilBachu <sahilbachu03@gmail.com>
+Date:   Thu Feb 5 16:47:06 2026 -0500
+
+    Added name: Sahil
+
+commit b9ca8d62018e980cd15c59e9fe106d89a161094c
+Author: orion-406 <orion.mulgrew@gmail.com>
+Date:   Thu Feb 5 16:45:53 2026 -0500
+
+    Update: REAMDE with my name
+
+commit 7951e88d36c9e38d4a21b474887dde29d622ab89
+Author: github-classroom[bot] <66690702+github-classroom[bot]@users.noreply.github.com>
+Date:   Thu Feb 5 02:39:43 2026 +0000
+
+    Initial commit

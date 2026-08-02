@@ -1,0 +1,10 @@
+{
+    "id": 1,
+    "name": "Example Name",
+    "cost": 10,
+    "quantity_desired": 5,
+    "quantity_met": 2,
+    "category": "Example Category",
+    "description": "Example description of Example Need.",
+    "lastUpdateTime": 1700000000000
+}

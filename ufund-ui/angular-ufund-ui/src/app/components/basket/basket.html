@@ -1,0 +1,67 @@
+<div class="page-wrap">
+  <div class="basket-header">
+    <h2>My Basket</h2>
+    <button type="button" class="btn-secondary" (click)="goBack()">Back to Needs</button>
+  </div>
+
+  <ng-container *ngIf="!showReview">
+    <div *ngIf="basket.length === 0" class="empty-state">
+      <p>Your basket is empty.</p>
+    </div>
+
+    <div class="basket-items" *ngIf="basket.length > 0">
+      <div class="basket-row" *ngFor="let item of basket">
+        <div class="basket-info">
+          <a [routerLink]="['/needs', item.need.id]" class="basket-name">{{ item.need.name }}</a>
+          <span class="basket-cost">${{ item.need.cost.toFixed(2) }} each</span>
+        </div>
+        <div class="basket-qty">
+          <button type="button" (click)="removeOne(item)">−</button>
+          <span>{{ item.quantity }}</span>
+          <button type="button" (click)="addOne(item)">+</button>
+        </div>
+        <span class="basket-subtotal">${{ (item.need.cost * item.quantity).toFixed(2) }}</span>
+        <button type="button" class="btn-danger btn-sm" (click)="removeFromBasket(item)">Remove</button>
+      </div>
+
+      <div class="basket-total">
+        Total: <strong>${{ basketTotal.toFixed(2) }}</strong>
+      </div>
+
+      <button type="button" class="btn-primary checkout-btn" (click)="startCheckout()">Checkout</button>
+    </div>
+  </ng-container>
+
+  <div class="review-card" *ngIf="showReview">
+    <h3>Review Your Order</h3>
+    <table>
+      <tr>
+        <th>Item</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+      </tr>
+      <tr *ngFor="let item of basket">
+        <td>{{ item.need.name }}</td>
+        <td>${{ item.need.cost.toFixed(2) }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ (item.need.cost * item.quantity).toFixed(2) }}</td>
+      </tr>
+    </table>
+    <div class="review-total">Grand Total: <strong>${{ basketTotal.toFixed(2) }}</strong></div>
+    <div class="review-actions">
+      <button type="button" class="btn-secondary" (click)="cancelCheckout()">Go Back</button>
+      <button type="button" class="btn-primary" (click)="confirmCheckout()">Confirm Purchase</button>
+    </div>
+  </div>
+</div>
+
+<app-confirm-modal
+  [visible]="showConfirm"
+  [message]="confirmMessage"
+  [danger]="confirmDanger"
+  [confirmText]="confirmButton"
+  cancelText="Cancel"
+  (confirmed)="onConfirmed()"
+  (cancelled)="onCancelled()">
+</app-confirm-modal>

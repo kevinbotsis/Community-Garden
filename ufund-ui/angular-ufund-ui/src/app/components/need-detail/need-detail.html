@@ -1,0 +1,85 @@
+<div class="page-wrap">
+  <a [routerLink]="isAdmin ? ['/cupboard'] : ['/needs']" class="back-link">
+    &larr; {{ isAdmin ? 'Back to Cupboard' : 'Back to Needs' }}
+  </a>
+
+  <div *ngIf="loading" class="empty-state">Loading...</div>
+
+  <div *ngIf="notFound && !loading" class="empty-state">
+    <h2>Need Not Found</h2>
+    <p>This need does not exist or has been removed.</p>
+  </div>
+
+  <div class="detail-card" *ngIf="need && !loading">
+    <h2>{{ need.name }}</h2>
+    <span class="detail-priority" [attr.data-priority]="need.priority">{{ need.priority }}</span>
+
+    <div class="badge-unavailable" *ngIf="!isAvailable">Not Available</div>
+
+  
+    <div class="need-image-container" *ngIf="need">
+      <img *ngIf="!hasImage && !imageChecked"
+           [src]="getImageUrl()"
+           (load)="onImageLoad()"
+           (error)="onImageError()"
+           class="image-probe"
+           alt="">
+      <img *ngIf="hasImage"
+           [src]="getImageUrl()"
+           class="need-detail-image"
+           alt="Need illustration">
+
+      <div *ngIf="!hasImage" class="need-image-placeholder">
+        <span class="need-image-placeholder-label">No Image Generated</span>
+        <div *ngIf="isAdmin && imageChecked" class="generate-image-area">
+          <button type="button" class="btn-secondary"
+                  [disabled]="generatingImage"
+                  (click)="generateImage()">
+            {{ generatingImage ? 'Generating...' : 'Generate Image' }}
+          </button>
+          <span *ngIf="imageMessage" class="image-message">{{ imageMessage }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-row">
+        <span class="detail-label">Cost</span>
+        <span class="detail-value">${{ need.cost.toFixed(2) }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Quantity desired (goal)</span>
+        <span class="detail-value">{{ need.quantity_desired }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Quantity met (funded)</span>
+        <span class="detail-value">{{ need.quantity_met }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Remaining</span>
+        <span class="detail-value">{{ remainingQuantity(need) }}</span>
+      </div>
+      <div class="detail-row" *ngIf="need.category">
+        <span class="detail-label">Category</span>
+        <span class="detail-value">{{ need.category }}</span>
+      </div>
+      <div class="detail-row" *ngIf="need.description">
+        <span class="detail-label">Description</span>
+        <span class="detail-value">{{ need.description }}</span>
+      </div>
+    </div>
+
+    <div class="detail-actions" *ngIf="isAvailable && !isAdmin">
+      <div class="qty-picker">
+        <button type="button" (click)="decrement()">-</button>
+        <input [ngModel]="addQuantityDesired"
+               (ngModelChange)="onAddQuantityChange($event)"
+               type="number" min="1" [attr.max]="maxAddQuantity">
+        <button type="button" (click)="increment()">+</button>
+      </div>
+      <button type="button" class="btn-primary" (click)="addToBasket()">Add to Basket</button>
+    </div>
+  </div>
+
+  <div class="toast" *ngIf="toastMessage">{{ toastMessage }}</div>
+</div>

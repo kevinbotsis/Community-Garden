@@ -1,0 +1,38 @@
+<div class="page-wrap">
+  <div class="receipt-card" *ngIf="receipt">
+    <h2>Thank You!</h2>
+    <p class="receipt-subtitle">Your donation has been processed.</p>
+
+    <div class="receipt-meta">
+      <span>{{ receipt.username }}</span>
+      <span>{{ receipt.timestamp | date:'medium' }}</span>
+    </div>
+
+    <table>
+      <tr>
+        <th>Item</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+      </tr>
+      <tr *ngFor="let item of receipt.items">
+        <td>{{ item.name }}</td>
+        <td>${{ item.cost.toFixed(2) }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.subtotal.toFixed(2) }}</td>
+      </tr>
+    </table>
+
+    <div class="receipt-total">
+      Total: <strong>${{ receipt.total.toFixed(2) }}</strong>
+    </div>
+
+    <button type="button" class="btn-primary" (click)="goToNeeds()">Continue Browsing</button>
+  </div>
+
+  <div *ngIf="!receipt" class="empty-state">
+    <h2>No Receipt</h2>
+    <p>No recent checkout found.</p>
+    <a routerLink="/needs">Browse Needs</a>
+  </div>
+</div>

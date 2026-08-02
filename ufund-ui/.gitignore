@@ -1,0 +1,8 @@
+
+#node modules and frontend scrap
+angular-ufund-ui\.angular
+angular-ufund-ui\.vscode
+angular-ufund-ui\node_modules
+
+# sonico scannero
+.scannerwork/

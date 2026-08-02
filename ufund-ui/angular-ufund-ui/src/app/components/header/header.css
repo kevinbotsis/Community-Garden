@@ -1,0 +1,63 @@
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0 24px;
+  height: 52px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.header-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.header-brand:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-nav a {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.header-nav a:hover,
+.header-nav a.active {
+  color: #fff;
+  border-bottom-color: #fff;
+  text-decoration: none;
+}
+
+.header-user {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-left: 8px;
+}
+
+.header-logout {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.header-logout:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

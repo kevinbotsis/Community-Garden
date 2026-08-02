@@ -1,0 +1,9 @@
+<div class="modal-backdrop" *ngIf="visible" (click)="onCancel()">
+  <div class="modal-panel" (click)="$event.stopPropagation()">
+    <p class="modal-message">{{ message }}</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" (click)="onCancel()">{{ cancelText }}</button>
+      <button type="button" [class]="danger ? 'btn-danger' : 'btn-primary'" (click)="onConfirm()">{{ confirmText }}</button>
+    </div>
+  </div>
+</div>
